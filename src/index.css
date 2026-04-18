@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 228 14% 96%;
+    --foreground: 230 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 230 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 25% 10%;
+
+    --primary: 258 90% 62%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 228 20% 93%;
+    --secondary-foreground: 230 25% 10%;
+
+    --muted: 228 16% 91%;
+    --muted-foreground: 228 10% 46%;
+
+    --accent: 174 72% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 228 18% 89%;
+    --input: 228 18% 89%;
+    --ring: 258 90% 62%;
+
+    --radius: 0.875rem;
+
+    --similarity-low: 152 60% 40%;
+    --similarity-medium: 38 92% 50%;
+    --similarity-high: 0 72% 55%;
+    --highlight-match: 48 96% 76%;
+    --highlight-paraphrase: 25 95% 75%;
+
+    --glow-primary: 258 90% 62%;
+    --glow-accent: 174 72% 40%;
+    --surface-glass: 0 0% 100% / 0.7;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 228 20% 6%;
+    --foreground: 220 15% 92%;
+
+    --card: 228 18% 10%;
+    --card-foreground: 220 15% 92%;
+
+    --popover: 228 18% 10%;
+    --popover-foreground: 220 15% 92%;
+
+    --primary: 258 85% 68%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 228 16% 16%;
+    --secondary-foreground: 220 15% 92%;
+
+    --muted: 228 16% 16%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 174 70% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 40%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 228 14% 18%;
+    --input: 228 14% 18%;
+    --ring: 258 85% 68%;
+
+    --highlight-match: 48 80% 30%;
+    --highlight-paraphrase: 25 80% 30%;
+
+    --glow-primary: 258 85% 68%;
+    --glow-accent: 174 70% 50%;
+    --surface-glass: 228 18% 10% / 0.7;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-card/70 backdrop-blur-xl border border-border/50;
+    box-shadow: 
+      0 0 0 1px hsla(var(--border), 0.1),
+      0 4px 24px -4px hsla(var(--foreground), 0.06),
+      0 12px 48px -8px hsla(var(--primary), 0.08);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-500;
+  }
+
+  .glass-card-hover:hover {
+    box-shadow: 
+      0 0 0 1px hsla(var(--primary), 0.15),
+      0 8px 32px -4px hsla(var(--foreground), 0.08),
+      0 20px 60px -8px hsla(var(--primary), 0.15);
+    transform: translateY(-2px);
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 40px -8px hsla(var(--primary), 0.4), 0 0 80px -16px hsla(var(--primary), 0.2);
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--foreground)), hsl(var(--muted-foreground)));
+  }
+
+  .gradient-text-primary {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  }
+
+  .mesh-gradient {
+    background: 
+      radial-gradient(ellipse at 20% 0%, hsla(var(--primary), 0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 0%, hsla(var(--accent), 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 100%, hsla(var(--primary), 0.05) 0%, transparent 50%);
+  }
+
+  .dot-pattern {
+    background-image: radial-gradient(hsla(var(--foreground), 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
